@@ -28,6 +28,79 @@
                 <openapi-generator.version>7.21.0</openapi-generator.version>
             </properties>
         </profile>
+        <profile>
+            <id>v7.22.0-SNAPSHOT</id>
+            <properties>
+                <openapi-generator.version>7.22.0-SNAPSHOT</openapi-generator.version>
+            </properties>
+        </profile>
+
+        <profile>
+            <id>useTagsTrue</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.openapitools</groupId>
+                        <artifactId>openapi-generator-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>generate-server-code</id>
+                                <configuration>
+                                    <configOptions>
+                                        <useTags>true</useTags>
+                                    </configOptions>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>useTagsFalse</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.openapitools</groupId>
+                        <artifactId>openapi-generator-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>generate-server-code</id>
+                                <configuration>
+                                    <configOptions>
+                                        <useTags>false</useTags>
+                                    </configOptions>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>jaxrs-spec</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.openapitools</groupId>
+                        <artifactId>openapi-generator-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>generate-server-code</id>
+                                <configuration>
+                                    <generatorName>jaxrs-spec</generatorName>
+                                    <library>quarkus</library>
+                                    <configOptions>
+                                        <useBeanValidation>false</useBeanValidation>
+                                    </configOptions>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
 
     <dependencyManagement>
